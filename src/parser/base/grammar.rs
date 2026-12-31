@@ -117,6 +117,7 @@ impl Parser<'_> {
                 } else if p.sym(b'\\').is_ok() {
                     v.push('\\');
                 } else if p.sym(sym).is_ok() {
+                    p.ws(TakeOpt::More(0))?;
                     break;
                 }
             }
