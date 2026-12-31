@@ -184,3 +184,11 @@ fn test_anchor() {
         ])
     );
 }
+
+#[test]
+fn quoted_values_with_trailing_whitespace() {
+    let docs = parse::<repr::RcRepr>("fit:\n  - 'b'  \n  - \"c \"\t\nsub: 'value'  \n")
+        .unwrap_or_else(show_err);
+    let expected = parse("fit:\n  - 'b'\n  - \"c \"\nsub: 'value'\n").unwrap_or_else(show_err);
+    assert_eq!(docs, expected);
+}
